@@ -1,0 +1,2 @@
+epoch,global_step,lr,train_loss,train_si_snr,train_si_snri,valid_loss,valid_si_snr,valid_si_snri,nan_ratio,epoch_time_s,elapsed_s,peak_vram_gib,gpu_name,alpha,timestamp
+1,10000,7.194964029e-05,0.09196738328980365,-0.091967,-0.091888,-0.564024,0.564024,0.564846,0.000000,2940.79,3176.92,3.139,NVIDIA A100-SXM4-40GB,0.49951744,2026-12-04T04:29:58Z
