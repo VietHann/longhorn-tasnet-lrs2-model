@@ -1,6 +1,6 @@
 # Longhorn-TasNet S (Baseline vs LDF) — LRS2-2mix A100 Registry
 
-> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 07:43:14 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
+> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 07:51:41 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
 
 ## 1. Cấu hình nghiên cứu cố định (A100 FP32)
 
@@ -19,28 +19,28 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Đang chạy (heartbeat 7p trước) |
+| Trạng thái | Đang chạy (heartbeat 0p trước) |
 | Run ID | `baseline-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri](https://github.com/VietHann/longhorn-tasnet-libri/tree/colab-a100-lrs2-s) (`colab-a100-lrs2-s`) |
 | Epoch hiện tại | 5 / 200 (2.5%) |
-| Global step | 46505 |
+| Global step | 49664 |
 | Learning rate | 9.995782141e-05 |
 | Train loss | -6.321041061211202 |
 | Validation SI-SNR | 6.720230 dB |
 | Best epoch | 4 |
 | Best validation SI-SNR | 6.72023 dB |
 | GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 2.882 GiB |
-| Thời gian training | 03h 59m 00s |
-| Heartbeat gần nhất | 2026-12-04T07:36:00Z |
-| Release mới nhất (latest) | [baseline-a100-fp32-seed1306-v1-2f04f8a194068b082d60](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-2f04f8a194068b082d60) |
-| Release best model | [baseline-a100-fp32-seed1306-v1-2f04f8a194068b082d60](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-2f04f8a194068b082d60) |
+| Thời gian training | 04h 14m 00s |
+| Heartbeat gần nhất | 2026-12-04T07:51:00Z |
+| Release mới nhất (latest) | [baseline-a100-fp32-seed1306-v1-c8d0450ec5cdc1ab970d](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-c8d0450ec5cdc1ab970d) |
+| Release best model | [baseline-a100-fp32-seed1306-v1-c8d0450ec5cdc1ab970d](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-c8d0450ec5cdc1ab970d) |
 | Release final model | Chưa có |
 
 ### Longhorn-TasNet S + LDF
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Đang chạy (heartbeat 0p trước) |
+| Trạng thái | Đang chạy (heartbeat 9p trước) |
 | Run ID | `ldf-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri2](https://github.com/VietHann/longhorn-tasnet-libri2/tree/colab-a100-lrs2-s-ldf) (`colab-a100-lrs2-s-ldf`) |
 | Epoch hiện tại | 5 / 200 (2.5%) |
