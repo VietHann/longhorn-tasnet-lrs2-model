@@ -1,10 +1,10 @@
 {
   "valid": true,
-  "checked_tag": "baseline-a100-fp32-seed1306-v1-2b3fee6674233d7a1617",
+  "checked_tag": "baseline-a100-fp32-seed1306-v1-c27fd26c2efcb22058dd",
   "has_latest_checkpoint": true,
-  "has_best_model": false,
+  "has_best_model": true,
   "has_final_model": false,
   "manifest_run_id_ok": true,
   "fp32_tf32_ok": true,
-  "artifact_count": 5
+  "artifact_count": 10
 }
