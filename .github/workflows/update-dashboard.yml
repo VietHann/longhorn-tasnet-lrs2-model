@@ -1,0 +1,50 @@
+name: Update Training Dashboard
+
+on:
+  release:
+    types: [published]
+  repository_dispatch:
+    types: [checkpoint-uploaded, manual-refresh]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: longhorn-lrs2-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install plotting dependencies
+        run: python -m pip install --upgrade pip && pip install matplotlib
+
+      - name: Validate releases, generate charts, and update README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/update_dashboard.py --repo-root . --github-repo "$GITHUB_REPOSITORY"
+
+      - name: Commit updated dashboard and metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md runs/ assets/
+          if git diff --cached --quiet; then
+            echo "No dashboard changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(dashboard): update A100 LRS2 training metrics and charts [skip ci]"
+          git push

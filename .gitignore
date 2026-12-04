@@ -1,0 +1,14 @@
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.wav
+*.log
+*.pid
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.pem
+*.key
