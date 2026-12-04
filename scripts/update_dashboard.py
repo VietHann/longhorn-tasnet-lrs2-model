@@ -494,7 +494,7 @@ def main():
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
-    raw = run_gh(["release", "list", "--repo", args.github_repo, "--limit", "1000", "--json", "tagName,publishedAt,url"]).stdout
+    raw = run_gh(["release", "list", "--repo", args.github_repo, "--limit", "1000", "--json", "tagName,publishedAt"]).stdout
     releases = json.loads(raw) if raw.strip() else []
 
     runs_data = {
