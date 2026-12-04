@@ -1,6 +1,6 @@
 # Longhorn-TasNet S (Baseline vs LDF) — LRS2-2mix A100 Registry
 
-> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 13:41:06 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
+> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 13:41:41 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
 
 ## 1. Cấu hình nghiên cứu cố định (A100 FP32)
 
@@ -19,7 +19,7 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Đang chạy (heartbeat 0p trước) |
+| Trạng thái | Đang chạy (heartbeat 1p trước) |
 | Run ID | `baseline-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri](https://github.com/VietHann/longhorn-tasnet-libri/tree/colab-a100-lrs2-s) (`colab-a100-lrs2-s`) |
 | Epoch hiện tại | 9 / 200 (4.5%) |
