@@ -1,0 +1,7 @@
+{
+  "latest_checkpoint.pt": "007a9b5f63a2b423f069d3645d94f89f68ec57a09fd5aca1954e7aa36e437bd0",
+  "run_manifest.json": "87f30dfdd8b5689613ef4b70b6bb91247f654b45fec67a127a4a803bb0941a3c",
+  "environment.json": "978097ea02ae12a7daa96a3860cbd92831d7e9bbdebbb593d6fc954bc74c8610",
+  "training_config.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
+  "lrs2-S-a100.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d"
+}

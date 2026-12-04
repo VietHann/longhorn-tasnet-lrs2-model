@@ -1,0 +1,23 @@
+{
+  "run_id": "baseline-a100-fp32-seed1306-v1",
+  "model_variant": "baseline",
+  "repo": "VietHann/longhorn-tasnet-libri",
+  "branch": "colab-a100-lrs2-s",
+  "source_commit": "f1de6d30d48507ab2441f20206cf8424c8382c8b",
+  "config_sha256": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
+  "dataset_fingerprint": "a81fb57621932ef5dd77146a49a60a5af5e44441d5b9ffe8620d502d3c56818e",
+  "precision": "fp32",
+  "tf32_disabled": true,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "peak_vram_gib": 2.882,
+  "current_epoch": 1,
+  "total_epochs": 200,
+  "global_step": 1030,
+  "best_epoch": null,
+  "best_valid_si_snr": null,
+  "alpha": null,
+  "status": "running",
+  "heartbeat_at": "2026-12-04T03:42:00Z",
+  "started_at": "2026-12-04T03:37:00Z",
+  "elapsed_s": 300.22
+}

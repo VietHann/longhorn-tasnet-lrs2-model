@@ -1,0 +1,10 @@
+{
+  "latest_checkpoint.pt": "24391548694b28d08731c7379ba96f136bdc35e51c37f2ab04bdc64bc3de0f94",
+  "run_manifest.json": "3a204d837d022392a64ed760edfa5ca8e2ff26d70d50676f1f11a4dbb532b409",
+  "environment.json": "66b95bc994fc99956e9b89a1469aa66b3767f46ec32627213ef507af0eac7bd6",
+  "training_config.yaml": "8438750cec80814245950ff62fa8c44353ab3b7b3501491fcb550c9152c66a40",
+  "alpha_history.csv": "2ecc0859b9e442c0ac811cd347df8c301002804d16d524dbd0bd12d6fdf19cbb",
+  "alpha_checkpoints.csv": "6400c6372bc79e903b318094da5cbbdc2e5ec9f671fc152ff598f7498b992aeb",
+  "alpha_history.png": "5da1aa6463eacb538b9b6199d020629c063622c03c119e6c8209b7a8d4dcf31b",
+  "lrs2-S-a100-ldf.yaml": "8438750cec80814245950ff62fa8c44353ab3b7b3501491fcb550c9152c66a40"
+}

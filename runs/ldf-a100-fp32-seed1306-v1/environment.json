@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-04T03:37:01Z",
+  "python": "3.13.16",
+  "torch": "2.6.0+cu124",
+  "torchaudio": "2.6.0+cu124",
+  "speechbrain": "1.0.0",
+  "torch_cuda": "12.4",
+  "cudnn": 90100,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "nvidia_driver": "580.82.07",
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "matmul_precision": "highest",
+  "longhorn_cuda_commit": "1be52220873ccc44fe84f052c150db578fcb5c33",
+  "source_commit": "356f73670f8f3f1d00faafe8944fef78b219d4c3",
+  "source_branch": "colab-a100-lrs2-s-ldf"
+}

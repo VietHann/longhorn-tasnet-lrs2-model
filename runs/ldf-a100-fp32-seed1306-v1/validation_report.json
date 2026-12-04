@@ -1,0 +1,10 @@
+{
+  "valid": true,
+  "checked_tag": "ldf-a100-fp32-seed1306-v1-b05cc7ff06bf6d1299a9",
+  "has_latest_checkpoint": true,
+  "has_best_model": false,
+  "has_final_model": false,
+  "manifest_run_id_ok": true,
+  "fp32_tf32_ok": true,
+  "artifact_count": 8
+}
