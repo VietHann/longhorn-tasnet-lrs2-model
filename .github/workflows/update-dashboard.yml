@@ -21,6 +21,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
 
       - name: Set up Python
@@ -47,4 +48,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(dashboard): update A100 LRS2 training metrics and charts [skip ci]"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
