@@ -1,6 +1,6 @@
 {
-  "latest_checkpoint.pt": "2263ca5d08a20cfd362a7d420097d373ba25146f07bf8f05f32fc0e7638bb5c0",
-  "run_manifest.json": "ed4f343619748874e7759efc4182d9a8760ca0d28199aac65ae492be81cecbf7",
+  "latest_checkpoint.pt": "f247a9195262289c1466b3f7aea3f5b4fbf48ff362ce7f8391ac59f008ab6692",
+  "run_manifest.json": "171c2572f770781e8b3402ec676c531ad4de82ab8855685a245974fafc2443db",
   "environment.json": "978097ea02ae12a7daa96a3860cbd92831d7e9bbdebbb593d6fc954bc74c8610",
   "training_config.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
   "lrs2-S-a100.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d"
