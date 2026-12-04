@@ -1,6 +1,6 @@
 # Longhorn-TasNet S (Baseline vs LDF) — LRS2-2mix A100 Registry
 
-> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 11:01:55 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
+> Cập nhật tự động bởi GitHub Actions lúc `2026-12-04 11:12:14 UTC`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
 
 ## 1. Cấu hình nghiên cứu cố định (A100 FP32)
 
@@ -19,7 +19,7 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Đang chạy (heartbeat 0p trước) |
+| Trạng thái | Đang chạy (heartbeat 11p trước) |
 | Run ID | `baseline-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri](https://github.com/VietHann/longhorn-tasnet-libri/tree/colab-a100-lrs2-s) (`colab-a100-lrs2-s`) |
 | Epoch hiện tại | 9 / 200 (4.5%) |
@@ -40,24 +40,24 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Đang chạy (heartbeat 17p trước) |
+| Trạng thái | Đang chạy (heartbeat 0p trước) |
 | Run ID | `ldf-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri2](https://github.com/VietHann/longhorn-tasnet-libri2/tree/colab-a100-lrs2-s-ldf) (`colab-a100-lrs2-s-ldf`) |
-| Epoch hiện tại | 8 / 200 (4.0%) |
-| Global step | 78753 |
-| Learning rate | 9.980523387e-05 |
-| Train loss | -9.291921615993266 |
-| Validation SI-SNR | 9.284033 dB |
-| Best epoch | 7 |
-| Best validation SI-SNR | 9.284033 dB |
+| Epoch hiện tại | 9 / 200 (4.5%) |
+| Global step | 82830 |
+| Learning rate | 9.972967889e-05 |
+| Train loss | -9.787464946861814 |
+| Validation SI-SNR | 9.663147 dB |
+| Best epoch | 8 |
+| Best validation SI-SNR | 9.663147 dB |
 | GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 3.139 GiB |
-| Thời gian training | 07h 07m 28s |
-| Heartbeat gần nhất | 2026-12-04T10:44:30Z |
-| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-2c6185ff9c26573ff329](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-2c6185ff9c26573ff329) |
-| Release best model | [ldf-a100-fp32-seed1306-v1-2c6185ff9c26573ff329](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-2c6185ff9c26573ff329) |
+| Thời gian training | 07h 34m 15s |
+| Heartbeat gần nhất | 2026-12-04T11:11:17Z |
+| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-acc854cff43a96e5bd6d](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-acc854cff43a96e5bd6d) |
+| Release best model | [ldf-a100-fp32-seed1306-v1-acc854cff43a96e5bd6d](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-acc854cff43a96e5bd6d) |
 | Release final model | Chưa có |
-| Alpha hiện tại (forward) | 0.50133312 |
-| Best alpha | 0.50258338 |
+| Alpha hiện tại (forward) | 0.5014559 |
+| Best alpha | 0.50150365 |
 
 ---
 
