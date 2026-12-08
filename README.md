@@ -40,24 +40,24 @@
 
 | Thông số | Giá trị |
 |---|---|
-| Trạng thái | Không xác nhận đang chạy (heartbeat đã quá 45 phút) |
+| Trạng thái | Đang chạy (heartbeat còn mới) |
 | Run ID | `ldf-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri2](https://github.com/VietHann/longhorn-tasnet-libri2/tree/colab-a100-lrs2-s-ldf) (`colab-a100-lrs2-s-ldf`) |
-| Epoch hiện tại | 10 / 200 (5.0%) |
-| Global step | 96503 |
-| Learning rate | 9.964737926e-05 |
-| Train loss | -10.247446983468608 |
-| Validation SI-SNR | 9.993506 dB |
-| Best epoch | 9 |
-| Best validation SI-SNR | 9.993506 dB |
-| GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 3.139 GiB |
-| Thời gian training | 08h 46m 35s |
-| Heartbeat gần nhất | 2026-12-08T02:55:10Z |
-| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-af97b7405df8845a47a9](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-af97b7405df8845a47a9) |
-| Release best model | [ldf-a100-fp32-seed1306-v1-af97b7405df8845a47a9](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-af97b7405df8845a47a9) |
+| Epoch hiện tại | 11 / 200 (5.5%) |
+| Global step | 101591 |
+| Learning rate | 9.955716493e-05 |
+| Train loss | -10.587213502763642 |
+| Validation SI-SNR | 10.472846 dB |
+| Best epoch | 10 |
+| Best validation SI-SNR | 10.472846 dB |
+| GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 3.138 GiB |
+| Thời gian training | 09h 16m 39s |
+| Heartbeat gần nhất | 2026-12-08T05:17:28Z |
+| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-9e91fe9445e3391f5817](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-9e91fe9445e3391f5817) |
+| Release best model | [ldf-a100-fp32-seed1306-v1-9e91fe9445e3391f5817](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-9e91fe9445e3391f5817) |
 | Release final model | Chưa có |
-| Alpha hiện tại (forward) | 0.50065249 |
-| Best alpha | 0.50076777 |
+| Alpha hiện tại (forward) | 0.50106972 |
+| Best alpha | 0.50090945 |
 
 ---
 

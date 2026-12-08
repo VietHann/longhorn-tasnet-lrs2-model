@@ -1,6 +1,6 @@
 {
   "valid": true,
-  "checked_tag": "ldf-a100-fp32-seed1306-v1-af97b7405df8845a47a9",
+  "checked_tag": "ldf-a100-fp32-seed1306-v1-9e91fe9445e3391f5817",
   "has_latest_checkpoint": true,
   "has_best_model": true,
   "has_final_model": false,
