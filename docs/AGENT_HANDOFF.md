@@ -5,8 +5,7 @@ Tài liệu này chứa toàn bộ thông tin để một AI Agent mới tiếp 
 ## 1. Session & Runtime Colab
 
 - **Tên session:** `longhorn-a100`
-- **SSH Config Host (máy cá nhân):** `colab-longhorn-a100` trong `~/.ssh/config` (`ProxyCommand /home/vietlv/.local/bin/colab ssh --proxy-mode -s longhorn-a100 --gpu A100 -i ~/.ssh/id_ed25519`)
-  - *Lưu ý:* Nếu `colab ssh` bị proxy Colab trả `HTTP 403 Forbidden`, dùng `colab exec -s longhorn-a100` để chạy lệnh trên VM.
+- **SSH Config Host (máy cá nhân):** `colab-longhorn-a100` trong `~/.ssh/config` (`ProxyCommand /home/vietlv/.local/bin/colab ssh --proxy-mode -s longhorn-a100 --gpu A100 -i ~/.ssh/id_ed25519`); SSH và VS Code Remote đã được xác minh sau khi cập nhật Colab CLI lên 0.8.1.
 - **Phần cứng:** `NVIDIA A100-SXM4-40GB` (40 GiB VRAM, Compute Capability `8.0`), 12 vCPU, 83 GiB RAM, 236 GB SSD (`/content`).
 - **Bảo vệ session khác:** Tuyệt đối không stop/restart/kill session khác (như `longhorn` cũ), không sửa branch cũ hoặc `main` của 2 repo source, không resume checkpoint FP16/LibriMix cũ.
 
@@ -14,8 +13,8 @@ Tài liệu này chứa toàn bộ thông tin để một AI Agent mới tiếp 
 
 | Vai trò | Repository | Branch | Commit đã triển khai | File cấu hình |
 |---|---|---|---|---|
-| Model 1: Baseline S | `https://github.com/VietHann/longhorn-tasnet-libri` | `colab-a100-lrs2-s` | `f1de6d30d48507ab2441f20206cf8424c8382c8b` | `hparams/WSJ0Mix/lrs2-S-a100.yaml` |
-| Model 2: LDF S | `https://github.com/VietHann/longhorn-tasnet-libri2` | `colab-a100-lrs2-s-ldf` | `356f73670f8f3f1d00faafe8944fef78b219d4c3` | `hparams/WSJ0Mix/lrs2-S-a100-ldf.yaml` |
+| Model 1: Baseline S | `https://github.com/VietHann/longhorn-tasnet-libri` | `colab-a100-lrs2-s` | `9f8e4ca` (run source parent `f1de6d30d48507ab2441f20206cf8424c8382c8b`) | `hparams/WSJ0Mix/lrs2-S-a100.yaml` |
+| Model 2: LDF S | `https://github.com/VietHann/longhorn-tasnet-libri2` | `colab-a100-lrs2-s-ldf` | `c72e275` (run source parent `356f73670f8f3f1d00faafe8944fef78b219d4c3`) | `hparams/WSJ0Mix/lrs2-S-a100-ldf.yaml` |
 | Registry & Automation | `https://github.com/VietHann/longhorn-tasnet-lrs2-model` (private) | `main` | Xem `git rev-parse HEAD` | `.github/workflows/update-dashboard.yml` |
 
 ## 3. Môi trường & CUDA Build dùng chung
@@ -69,8 +68,15 @@ bash scripts/resume_all.sh      # Resume trên runtime mới (so sánh global_st
 
 ## 8. Những gì đã kiểm thử & Giới hạn còn tồn tại
 
-- Đã pass: `verify_cuda_scan` SM80 trên cả 2 repo (`lengths=(17, 97, 2051)`), `pytest` Baseline (`22/22`) và LDF (`28/28`), kiểm tra `seed=1306` init parity (`279` tensor chung khớp), LDF gate gradient + alpha update, checkpoint save/load + alpha history (`txt/csv/png`), dataset audit (`84.000` WAVs), và A100 solo/parallel benchmarks.
+- Đã pass: `verify_cuda_scan` SM80 trên cả 2 repo (`lengths=(17, 97, 2051)`), `pytest` Baseline (`22/22`) và LDF (`28/28`), kiểm tra `seed=1306` init parity, LDF gate gradient + alpha update, checkpoint save/load + alpha history (`txt/csv/png`), dataset audit (`84.000` WAVs), A100 solo/parallel FP32 benchmark trên audio LRS2 thật và so sánh resume.
 - Giới hạn đã biết:
-  1. `colab ssh` bị proxy Colab trả HTTP 403 (`Forbidden`), nên thao tác từ máy cá nhân dùng `colab exec`.
-  2. Resume giữa epoch chạy lại epoch hiện tại từ đầu epoch (`epoch_complete=False` không lưu batch cursor).
-  3. Do runtime Colab có giới hạn thời lượng phiên, cần dùng `scripts/resume_all.sh` khi mở runtime mới sau khi session hiện tại kết thúc.
+  1. Resume giữa epoch chạy lại epoch hiện tại từ đầu epoch (`epoch_complete=False` không lưu batch cursor).
+  2. Dataset có clip 2 giây; stress 6 giây trong benchmark là một clip thật được lặp lại.
+  3. Do runtime Colab có giới hạn thời lượng phiên, cần dùng `scripts/resume_all.sh` khi chuyển sang runtime mới được Google cấp phép.
+
+## 9. Trạng thái tiếp quản — 2026-12-08
+
+- Training chính thức chưa chạy tại thời điểm này. Dataset, CUDA parity, model backward/optimizer, tests, scalar gate, checkpoint và benchmark đã được kiểm tra.
+- Checkpoint Drive hợp lệ: Baseline epoch 9 / step 97,182, SHA-256 `5de08266de9e86ca1934738d67188b738bf53c931ac4f11e33cf7e100ec67a22`; LDF epoch 10 / step 90,426, alpha `0.5006414056`, SHA-256 `0268361108a30a73df2a25cde1085bfcfe67b05c4103007fee9b39211e5c12f1`.
+- Restore scripts xác nhận Drive mới hơn Release GitHub (steps 96,042 và 85,900) và giữ nguyên Drive. Khởi chạy bằng `bash scripts/resume_all.sh --execution parallel`.
+- Benchmark mới: 46.79 phút/cặp epoch song song so với 58.16 phút tuần tự; peak GPU memory 7,235 MiB. Xem [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) và `benchmarks/current-a100/`.

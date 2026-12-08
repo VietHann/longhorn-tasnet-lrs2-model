@@ -1,0 +1,99 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "capability": [
+    8,
+    0
+  ],
+  "precision": "fp32",
+  "steps_per_model": 40,
+  "optimizer_steps_per_model": 20,
+  "wall_seconds": 13.218,
+  "combined_microsteps_per_second": 6.0522,
+  "combined_optimizer_steps_per_second": 3.0261,
+  "mean_gpu_util_pct": 47.6,
+  "peak_gpu_memory_used_mib": 7235.0,
+  "mean_system_cpu_pct": 22.7,
+  "mean_system_ram_used_gib": 4.44,
+  "peak_system_ram_used_gib": 5.25,
+  "estimated_sequential_pair_minutes_per_epoch": 58.16,
+  "estimated_parallel_pair_minutes_per_epoch": 46.79,
+  "solo_model_epoch_minutes": {
+    "baseline": 28.43,
+    "ldf": 29.73
+  },
+  "parallel_model_epoch_minutes": {
+    "baseline": 46.36,
+    "ldf": 46.79
+  },
+  "per_model": {
+    "baseline": {
+      "model": "baseline",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "capability": [
+        8,
+        0
+      ],
+      "torch": "2.6.0+cu124",
+      "precision": "fp32",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "workers": 2,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "grad_accum": 2,
+      "long_seconds": 0.0,
+      "steps": 40,
+      "mean_compute_step_s": 0.1386,
+      "wall_steps_per_s": 7.1903,
+      "optimizer_steps_per_s": 3.5951,
+      "est_epoch_minutes": 46.36,
+      "loader_wait_total_s": 0.0093,
+      "loader_wait_per_batch_s": 0.0002,
+      "peak_vram_allocated_gib": 2.525,
+      "peak_vram_reserved_gib": 2.875,
+      "sampled_gpu_util_mean_pct": 84.0,
+      "gpu_util_sample_count": 14,
+      "sampled_system_cpu_mean_pct": 19.2,
+      "sampled_system_ram_used_mean_gib": 5.08,
+      "sampled_system_ram_used_peak_gib": 5.25,
+      "mean_loss": 1.6677,
+      "mean_grad_norm": 10.7745
+    },
+    "ldf": {
+      "model": "ldf",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "capability": [
+        8,
+        0
+      ],
+      "torch": "2.6.0+cu124",
+      "precision": "fp32",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "workers": 2,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "grad_accum": 2,
+      "long_seconds": 0.0,
+      "steps": 40,
+      "mean_compute_step_s": 0.1399,
+      "wall_steps_per_s": 7.1238,
+      "optimizer_steps_per_s": 3.5619,
+      "est_epoch_minutes": 46.79,
+      "loader_wait_total_s": 0.0096,
+      "loader_wait_per_batch_s": 0.0002,
+      "peak_vram_allocated_gib": 2.769,
+      "peak_vram_reserved_gib": 3.168,
+      "sampled_gpu_util_mean_pct": 83.9,
+      "gpu_util_sample_count": 14,
+      "sampled_system_cpu_mean_pct": 19.1,
+      "sampled_system_ram_used_mean_gib": 5.09,
+      "sampled_system_ram_used_peak_gib": 5.25,
+      "mean_loss": 2.2357,
+      "mean_grad_norm": 10.3198,
+      "alpha": 0.499712
+    }
+  }
+}
