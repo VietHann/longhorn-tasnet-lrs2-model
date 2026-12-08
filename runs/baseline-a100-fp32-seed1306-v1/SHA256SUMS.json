@@ -1,12 +1,12 @@
 {
-  "latest_checkpoint.pt": "12e8069e6ed23f001bf8465dd64465a7f92c576d93174ed61b437ae95d155c2b",
-  "best_checkpoint.pt": "b2ce78f103c0936d1c4341fb569e39e464e90ee45ef1b593dffdd4d8754e149c",
-  "best_model.pt": "c9e2f186ee943b31fb09dc4232f22fe6a65be99097c225e1e919841464ac37a2",
-  "best_metric.json": "a0ab286e553e63c5b89f14e5e31020930f6fc3e0a1b40bce9d58d2b9795375d1",
-  "run_manifest.json": "5c39a545473340e0ac1076afa6cc6f34734ecd6e3c1a2d9b790419d9dca7990b",
-  "metrics.csv": "658d353e608e6582793d0fcf2a5f9d47fbc409bee20f17f423f398aa08e44b42",
+  "latest_checkpoint.pt": "d22bcbd00d27ee7383569de60f35415bc23fc687efb914999dc16213915b71f3",
+  "best_checkpoint.pt": "f9d4519924656e72511c1eeb6f6f38195291029ba160ffbddfb09fce7ceb31f2",
+  "best_model.pt": "3c9ff4d673a393ce0024f402a66d1d2cc1e68bbb9db0db239517c5b19d43c46a",
+  "best_metric.json": "410bf455c7b7dcf45df06fd98f997515dc79d3c3fe5c531a033d87eaeb4a7e1d",
+  "run_manifest.json": "e68148115874b7392dfa5b8942b4984f15b3df30e6fc93a62da657188230f1da",
+  "metrics.csv": "f1481768aade81275fd55b82d57175eb8dd4a98fa649afae93be04cca9205c79",
   "environment.json": "a84535d5e68dd94b92dc0843e6de8dd02e9f6e1d1e753581c1937334bacd0df6",
   "training_config.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
-  "train_log.txt": "c100eca9ccf28f63cb29f2b661ccfdf24836a9347961b59c11567f3cb1388323",
+  "train_log.txt": "3cf86ea07d610f9271c3ef892513687e25f41c2020d22befb2d0710dee8d57a6",
   "lrs2-S-a100.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d"
 }
