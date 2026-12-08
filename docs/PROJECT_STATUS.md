@@ -21,8 +21,8 @@
 ## 3. Trạng thái hiện tại
 
 - Kiểm thử và benchmark đã hoàn tất; hai model chính thức đã được resume song song trên `longhorn-a100` ngày 2026-12-08.
-- Hai checkpoint Drive hợp lệ mới nhất (02:40 UTC) thuộc đúng run ID, cấu hình SHA-256, dataset fingerprint và FP32: Baseline epoch 9 / step 100,269; LDF epoch 10 / step 93,464, alpha `0.50090051`.
+- Checkpoint Drive mới nhất xác minh lúc 02:45 UTC thuộc đúng run ID, cấu hình SHA-256, dataset fingerprint và FP32: Baseline epoch 9 / step 101,297; LDF epoch 10 / step 94,477, alpha `0.5005523`.
 - Run đã resume từ checkpoint Drive step 97,182 và 90,426; không dùng checkpoint LibriMix hoặc baseline khác. Backup tự động đã phát hành Baseline `baseline-a100-fp32-seed1306-v1-30efc3a4cfd290d1964d` (step 100,269) và LDF `ldf-a100-fp32-seed1306-v1-1ba698b8cbd85a13d55d` (step 93,464).
 - PID Baseline `18825`, log `/content/.longhorn-runtime/logs/baseline.log`; PID LDF `18858`, log `/content/.longhorn-runtime/logs/ldf.log`.
-- Xác minh hiện tại: PID Baseline `18825` và LDF `18858` còn sống; GPU utilization `96%`, memory `8,543 / 40,960 MiB`; log loss mới nhất khoảng `−10.9` và `−10.5`.
+- Xác minh lúc 02:45 UTC: PID Baseline `18825` và LDF `18858` còn sống; GPU utilization `95%`, memory `8,543 / 40,960 MiB`. Tiến trình được khởi chạy tách terminal bằng `setsid`/`nohup`, không cần SSH duy trì mở.
 - Backup worker tạo Release sau resume và tiếp tục tự động theo lịch. ZIP lần backup đầu đã qua CRC/SHA-256 cho đủ 10 artifact Baseline và 14 artifact LDF; release mới nhất có asset state `uploaded`, digest khớp tag SHA-256. Actions runs [47971669636](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971669636), [47971723213](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971723213), [47972720577](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47972720577) và [47972725188](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47972725188) thành công; dashboard hiển thị cả hai run đang chạy.
