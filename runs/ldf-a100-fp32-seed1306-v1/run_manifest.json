@@ -12,13 +12,13 @@
   "peak_vram_gib": 3.139,
   "current_epoch": 10,
   "total_epochs": 200,
-  "global_step": 93464,
+  "global_step": 96503,
   "best_epoch": 9,
   "best_valid_si_snr": 9.993506,
   "best_alpha": 0.50076777,
-  "alpha": 0.50090051,
+  "alpha": 0.50065249,
   "status": "running",
-  "heartbeat_at": "2026-12-08T02:40:09Z",
+  "heartbeat_at": "2026-12-08T02:55:10Z",
   "started_at": "2026-12-04T03:37:01Z",
-  "elapsed_s": 30695.32
+  "elapsed_s": 31595.67
 }
