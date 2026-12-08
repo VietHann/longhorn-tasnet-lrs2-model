@@ -76,7 +76,9 @@ bash scripts/resume_all.sh      # Resume trên runtime mới (so sánh global_st
 
 ## 9. Trạng thái tiếp quản — 2026-12-08
 
-- Training chính thức chưa chạy tại thời điểm này. Dataset, CUDA parity, model backward/optimizer, tests, scalar gate, checkpoint và benchmark đã được kiểm tra.
+- Training chính thức đã resume song song ngày 2026-12-08 sau khi dataset, CUDA parity, model backward/optimizer, tests, scalar gate, checkpoint và benchmark đã được kiểm tra.
 - Checkpoint Drive hợp lệ: Baseline epoch 9 / step 97,182, SHA-256 `5de08266de9e86ca1934738d67188b738bf53c931ac4f11e33cf7e100ec67a22`; LDF epoch 10 / step 90,426, alpha `0.5006414056`, SHA-256 `0268361108a30a73df2a25cde1085bfcfe67b05c4103007fee9b39211e5c12f1`.
-- Restore scripts xác nhận Drive mới hơn Release GitHub (steps 96,042 và 85,900) và giữ nguyên Drive. Khởi chạy bằng `bash scripts/resume_all.sh --execution parallel`.
+- Restore scripts xác nhận Drive mới hơn Release GitHub (steps 96,042 và 85,900) và giữ nguyên Drive. Đã chạy `bash scripts/resume_all.sh --execution parallel`; PID Baseline `18825`, PID LDF `18858`.
+- Sau khởi chạy, hai tiến trình Python đã tiếp tục train với loss hữu hạn; GPU utilization `95%`, mức dùng VRAM `8,543 / 40,960 MiB`. Log lần lượt ở `/content/.longhorn-runtime/logs/baseline.log` và `/content/.longhorn-runtime/logs/ldf.log`.
+- GitHub Actions dashboard run [47970506163](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47970506163) thành công. Release/manifest mới đầu tiên từ resumed run cần được xác minh khi backup worker phát hành.
 - Benchmark mới: 46.79 phút/cặp epoch song song so với 58.16 phút tuần tự; peak GPU memory 7,235 MiB. Xem [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) và `benchmarks/current-a100/`.

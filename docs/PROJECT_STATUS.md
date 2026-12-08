@@ -20,7 +20,9 @@
 
 ## 3. Trạng thái hiện tại
 
-- Kiểm thử và benchmark đã hoàn tất; training chính thức chưa được khởi chạy tại thời điểm cập nhật này.
+- Kiểm thử và benchmark đã hoàn tất; hai model chính thức đã được resume song song trên `longhorn-a100` ngày 2026-12-08.
 - Hai checkpoint hợp lệ trên Google Drive được xác minh thuộc đúng run ID, cấu hình SHA-256, dataset fingerprint và FP32: Baseline epoch 9 / step 97,182; LDF epoch 10 / step 90,426, alpha `0.5006414`.
 - Restore worker so sánh với GitHub Release và giữ checkpoint Drive vì số bước mới hơn (GitHub lần lượt 96,042 và 85,900). Đây là resume của đúng run A100 LRS2, không phải checkpoint LibriMix/baseline khác.
-- Lệnh khởi chạy đã chọn: `bash scripts/resume_all.sh --execution parallel` trên runtime `longhorn-a100`.
+- PID Baseline `18825`, log `/content/.longhorn-runtime/logs/baseline.log`; PID LDF `18858`, log `/content/.longhorn-runtime/logs/ldf.log`.
+- Xác minh sau khởi chạy: hai tiến trình training Python còn sống, GPU utilization `95%`, memory `8,543 / 40,960 MiB`; logs cho thấy loss bắt đầu được tính (`Baseline −11.1`, `LDF −10.4`). Checkpoint kế tiếp chưa được ghi tại lần kiểm tra đầu tiên.
+- GitHub Actions dashboard run [47970506163](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47970506163) hoàn tất thành công. Dashboard sẽ phản ánh heartbeat mới sau khi backup worker phát hành manifest mới.
