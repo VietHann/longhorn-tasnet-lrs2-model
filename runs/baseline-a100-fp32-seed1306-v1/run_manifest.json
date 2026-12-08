@@ -3,7 +3,7 @@
   "model_variant": "baseline",
   "repo": "VietHann/longhorn-tasnet-libri",
   "branch": "colab-a100-lrs2-s",
-  "source_commit": "f1de6d30d48507ab2441f20206cf8424c8382c8b",
+  "source_commit": "9f8e4cad195f3b41d21b6879cd80544108ba8bf5",
   "config_sha256": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
   "dataset_fingerprint": "a81fb57621932ef5dd77146a49a60a5af5e44441d5b9ffe8620d502d3c56818e",
   "precision": "fp32",
@@ -12,12 +12,12 @@
   "peak_vram_gib": 2.882,
   "current_epoch": 9,
   "total_epochs": 200,
-  "global_step": 96042,
+  "global_step": 98209,
   "best_epoch": 8,
   "best_valid_si_snr": 9.686236,
   "alpha": null,
   "status": "running",
-  "heartbeat_at": "2026-12-04T15:43:16Z",
+  "heartbeat_at": "2026-12-08T02:30:09Z",
   "started_at": "2026-12-04T03:37:00Z",
-  "elapsed_s": 29347.07
+  "elapsed_s": 29947.52
 }

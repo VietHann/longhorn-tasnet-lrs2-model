@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-04T15:28:15Z",
+  "captured_at": "2026-12-08T02:25:09Z",
   "python": "3.13.16",
   "torch": "2.6.0+cu124",
   "torchaudio": "2.6.0+cu124",
@@ -16,6 +16,6 @@
   "tf32_cudnn": false,
   "matmul_precision": "highest",
   "longhorn_cuda_commit": "1be52220873ccc44fe84f052c150db578fcb5c33",
-  "source_commit": "f1de6d30d48507ab2441f20206cf8424c8382c8b",
+  "source_commit": "9f8e4cad195f3b41d21b6879cd80544108ba8bf5",
   "source_branch": "colab-a100-lrs2-s"
 }
