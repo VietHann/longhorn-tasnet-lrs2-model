@@ -4,6 +4,8 @@
   "has_latest_checkpoint": true,
   "has_best_model": true,
   "has_final_model": false,
+  "release_asset_sha256_ok": true,
+  "metadata_asset_sha256_ok": true,
   "manifest_run_id_ok": true,
   "fp32_tf32_ok": true,
   "artifact_count": 14

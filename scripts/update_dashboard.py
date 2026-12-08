@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -24,6 +25,8 @@ RUNS = [
         "source_repo": "VietHann/longhorn-tasnet-libri",
         "branch": "colab-a100-lrs2-s",
         "yaml": "hparams/WSJ0Mix/lrs2-S-a100.yaml",
+        "config_sha256": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
+        "dataset_fingerprint": "a81fb57621932ef5dd77146a49a60a5af5e44441d5b9ffe8620d502d3c56818e",
         "color": "#2563eb",
     },
     {
@@ -33,6 +36,8 @@ RUNS = [
         "source_repo": "VietHann/longhorn-tasnet-libri2",
         "branch": "colab-a100-lrs2-s-ldf",
         "yaml": "hparams/WSJ0Mix/lrs2-S-a100-ldf.yaml",
+        "config_sha256": "8438750cec80814245950ff62fa8c44353ab3b7b3501491fcb550c9152c66a40",
+        "dataset_fingerprint": "a81fb57621932ef5dd77146a49a60a5af5e44441d5b9ffe8620d502d3c56818e",
         "color": "#dc2626",
     },
 ]
@@ -51,6 +56,14 @@ def parse_iso(ts: str | None) -> dt.datetime | None:
         return dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def format_duration(seconds: float | int | None) -> str:
@@ -77,8 +90,8 @@ def truthful_status(manifest: dict | None) -> str:
             return "Không rõ (thiếu heartbeat)"
         age_min = (now - hb).total_seconds() / 60.0
         if age_min <= HEARTBEAT_STALE_MINUTES:
-            return f"Đang chạy (heartbeat {int(age_min)}p trước)"
-        return f"Ngừng/Heartbeat cũ ({int(age_min)}p trước — chưa có bằng chứng đang chạy)"
+            return "Đang chạy (heartbeat còn mới)"
+        return "Không xác nhận đang chạy (heartbeat đã quá 45 phút)"
     return str(raw_status)
 
 
@@ -154,6 +167,50 @@ def collect_run_from_releases(run_cfg: dict, releases: list[dict], repo_root: Pa
                 sums = json.loads(sums_file.read_text(encoding="utf-8"))
             except ValueError:
                 continue
+            required_artifacts = {
+                "latest_checkpoint.pt", "best_checkpoint.pt", "best_model.pt",
+                "run_manifest.json", "training_config.yaml", "environment.json",
+                "metrics.csv", "train_log.txt",
+            }
+            if not isinstance(sums, dict) or not required_artifacts.issubset(sums):
+                continue
+            if any(
+                not isinstance(value, str) or len(value) != 64
+                or any(char not in "0123456789abcdef" for char in value.lower())
+                for value in sums.values()
+            ):
+                continue
+
+            assets_result = run_gh(["release", "view", tag, "--repo", github_repo, "--json", "assets"], check=False)
+            if assets_result.returncode != 0:
+                continue
+            try:
+                assets = {asset["name"]: asset for asset in json.loads(assets_result.stdout).get("assets", [])}
+            except (ValueError, KeyError, TypeError):
+                continue
+
+            # GitHub reports SHA-256 for each release asset. Verify every downloaded
+            # metadata file against that digest and bind the archive to the tag hash.
+            metadata_ok = True
+            for name in ("SHA256SUMS.json", "run_manifest.json", "metrics.csv", "best_metric.json",
+                         "environment.json", "alpha_history.csv", "alpha_history.png", "evaluation_results.csv"):
+                local_file = tmp_dir / name
+                if not local_file.is_file():
+                    continue
+                reported = assets.get(name, {}).get("digest", "")
+                if reported != f"sha256:{sha256_file(local_file)}":
+                    metadata_ok = False
+                    break
+            archive = assets.get("training-artifacts.zip", {})
+            archive_digest = archive.get("digest", "")
+            tag_suffix = tag.removeprefix(prefix)
+            archive_digest_ok = bool(
+                archive_digest.startswith("sha256:")
+                and len(archive_digest) == len("sha256:") + 64
+                and tag_suffix == archive_digest.removeprefix("sha256:")[:20]
+            )
+            if not metadata_ok or not archive_digest_ok:
+                continue
 
             has_latest = "latest_checkpoint.pt" in sums
             has_best = "best_model.pt" in sums or "best_checkpoint.pt" in sums
@@ -167,15 +224,22 @@ def collect_run_from_releases(run_cfg: dict, releases: list[dict], repo_root: Pa
                     and manifest.get("run_id") == run_id
                     and manifest.get("precision") == "fp32"
                     and manifest.get("tf32_disabled") is True
+                    and len(str(manifest.get("source_commit", ""))) == 40
+                    and manifest.get("config_sha256") == run_cfg["config_sha256"]
+                    and manifest.get("dataset_fingerprint") == run_cfg["dataset_fingerprint"]
                 )
+                if not (valid_manifest and has_latest):
+                    continue
                 info["latest_release"] = rel
                 info["manifest"] = manifest
                 info["validation"] = {
-                    "valid": bool(valid_manifest and has_latest),
+                    "valid": True,
                     "checked_tag": tag,
                     "has_latest_checkpoint": has_latest,
                     "has_best_model": has_best,
                     "has_final_model": has_final,
+                    "release_asset_sha256_ok": True,
+                    "metadata_asset_sha256_ok": True,
                     "manifest_run_id_ok": manifest.get("run_id") == run_id if isinstance(manifest, dict) else False,
                     "fp32_tf32_ok": (
                         manifest.get("precision") == "fp32" and manifest.get("tf32_disabled") is True
@@ -351,8 +415,6 @@ def generate_charts(runs_data: dict[str, dict], repo_root: Path) -> dict[str, bo
 
 
 def render_readme(runs_data: dict[str, dict], github_repo: str) -> str:
-    now_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-
     def rel_link(rel: dict | None) -> str:
         if not rel:
             return "Chưa có"
@@ -421,7 +483,7 @@ def render_readme(runs_data: dict[str, dict], github_repo: str) -> str:
 
     return f"""# Longhorn-TasNet S (Baseline vs LDF) — LRS2-2mix A100 Registry
 
-> Cập nhật tự động bởi GitHub Actions lúc `{now_str}`. Không chỉnh sửa thủ công phần số liệu; toàn bộ metric được đọc trực tiếp từ Release artifacts đã xác minh SHA-256.
+> GitHub Actions cập nhật dashboard sau release/checkpoint mới và đánh giá heartbeat mỗi 15 phút. Các metric chỉ lấy từ release có manifest, config, dataset fingerprint, checksum và checkpoint completeness hợp lệ.
 
 ## 1. Cấu hình nghiên cứu cố định (A100 FP32)
 

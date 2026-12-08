@@ -6,6 +6,8 @@ on:
   repository_dispatch:
     types: [checkpoint-uploaded, manual-refresh]
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
