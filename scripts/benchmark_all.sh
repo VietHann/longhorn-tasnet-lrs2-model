@@ -11,7 +11,7 @@ export CUDA_HOME
 export PATH="$CUDA_HOME/bin:$PATH"
 export LONGHORN_SCAN_BACKEND=cuda
 
-echo "=== [1/3] Baseline solo FP32 A100 benchmark (2s real LRS2 + 6s long clip check) ==="
+echo "=== [1/3] Baseline solo FP32 A100 (real 2s LRS2; synthetic 6s repeated-sample stress) ==="
 "$PYTHON" "$BASELINE_DIR/scripts/benchmark_colab_training.py" \
   --data-root "$DATA_ROOT" --steps 40 --warmup 6 --workers 2 --precision fp32 \
   --json-out "$OUT_DIR/baseline_solo_w2.json"
@@ -24,7 +24,7 @@ echo "=== [1/3] Baseline solo FP32 A100 benchmark (2s real LRS2 + 6s long clip c
   --data-root "$DATA_ROOT" --steps 16 --warmup 4 --workers 2 --long-seconds 6.0 --precision fp32 \
   --json-out "$OUT_DIR/baseline_solo_6s.json"
 
-echo "=== [2/3] LDF solo FP32 A100 benchmark (2s real LRS2 + 6s long clip check) ==="
+echo "=== [2/3] LDF solo FP32 A100 (same real 2s LRS2; synthetic 6s repeated-sample stress) ==="
 "$PYTHON" "$LDF_DIR/scripts/benchmark_colab_training.py" \
   --data-root "$DATA_ROOT" --steps 40 --warmup 6 --workers 2 --precision fp32 \
   --json-out "$OUT_DIR/ldf_solo_w2.json"
