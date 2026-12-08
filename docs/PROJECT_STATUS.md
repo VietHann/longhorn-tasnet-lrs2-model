@@ -21,8 +21,8 @@
 ## 3. Trạng thái hiện tại
 
 - Kiểm thử và benchmark đã hoàn tất; hai model chính thức đã được resume song song trên `longhorn-a100` ngày 2026-12-08.
-- Hai checkpoint hợp lệ trên Google Drive được xác minh thuộc đúng run ID, cấu hình SHA-256, dataset fingerprint và FP32: Baseline epoch 9 / step 97,182; LDF epoch 10 / step 90,426, alpha `0.5006414`.
-- Restore worker so sánh với GitHub Release và giữ checkpoint Drive vì số bước mới hơn (GitHub lần lượt 96,042 và 85,900). Đây là resume của đúng run A100 LRS2, không phải checkpoint LibriMix/baseline khác.
+- Hai checkpoint Drive hợp lệ hiện tại được xác minh thuộc đúng run ID, cấu hình SHA-256, dataset fingerprint và FP32: Baseline epoch 9 / step 99,240; LDF epoch 10 / step 92,449, alpha `0.5007662`.
+- Run đã resume từ checkpoint Drive step 97,182 và 90,426; không dùng checkpoint LibriMix hoặc baseline khác. Release mới nhất đã tải lại và kiểm tra toàn bộ SHA-256: Baseline `baseline-a100-fp32-seed1306-v1-b92c12811b9b7ea5b140` (step 98,209), LDF `ldf-a100-fp32-seed1306-v1-fc43a6e6278b0bfbf22a` (step 91,438). Checkpoint Drive mới hơn đang chờ chu kỳ backup kế tiếp.
 - PID Baseline `18825`, log `/content/.longhorn-runtime/logs/baseline.log`; PID LDF `18858`, log `/content/.longhorn-runtime/logs/ldf.log`.
-- Xác minh sau khởi chạy: hai tiến trình training Python còn sống, GPU utilization `95%`, memory `8,543 / 40,960 MiB`; logs cho thấy loss bắt đầu được tính (`Baseline −11.1`, `LDF −10.4`). Checkpoint kế tiếp chưa được ghi tại lần kiểm tra đầu tiên.
-- GitHub Actions dashboard run [47970506163](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47970506163) hoàn tất thành công. Dashboard sẽ phản ánh heartbeat mới sau khi backup worker phát hành manifest mới.
+- Xác minh hiện tại: PID Baseline `18825` và LDF `18858` còn sống; GPU utilization `96%`, memory `8,543 / 40,960 MiB`; log loss mới nhất khoảng `−10.9` và `−10.5`.
+- Backup worker tạo Release đầu tiên sau resume; ZIP tải lại đã qua CRC và kiểm tra SHA-256 cho đủ 10 artifact Baseline và 14 artifact LDF. GitHub Actions runs [47971669636](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971669636) và [47971723213](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971723213) đều thành công và dashboard hiển thị cả hai run là đang chạy.

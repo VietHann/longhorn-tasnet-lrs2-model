@@ -77,8 +77,9 @@ bash scripts/resume_all.sh      # Resume trên runtime mới (so sánh global_st
 ## 9. Trạng thái tiếp quản — 2026-12-08
 
 - Training chính thức đã resume song song ngày 2026-12-08 sau khi dataset, CUDA parity, model backward/optimizer, tests, scalar gate, checkpoint và benchmark đã được kiểm tra.
-- Checkpoint Drive hợp lệ: Baseline epoch 9 / step 97,182, SHA-256 `5de08266de9e86ca1934738d67188b738bf53c931ac4f11e33cf7e100ec67a22`; LDF epoch 10 / step 90,426, alpha `0.5006414056`, SHA-256 `0268361108a30a73df2a25cde1085bfcfe67b05c4103007fee9b39211e5c12f1`.
-- Restore scripts xác nhận Drive mới hơn Release GitHub (steps 96,042 và 85,900) và giữ nguyên Drive. Đã chạy `bash scripts/resume_all.sh --execution parallel`; PID Baseline `18825`, PID LDF `18858`.
-- Sau khởi chạy, hai tiến trình Python đã tiếp tục train với loss hữu hạn; GPU utilization `95%`, mức dùng VRAM `8,543 / 40,960 MiB`. Log lần lượt ở `/content/.longhorn-runtime/logs/baseline.log` và `/content/.longhorn-runtime/logs/ldf.log`.
-- GitHub Actions dashboard run [47970506163](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47970506163) thành công. Release/manifest mới đầu tiên từ resumed run cần được xác minh khi backup worker phát hành.
+- Checkpoint Drive mới nhất lúc 2026-12-08 02:35 UTC: Baseline epoch 9 / step 99,240, SHA-256 `e9bd87e9c15c640f895f10e24e7e76df2500fb24124f7491e51add925da299b1`; LDF epoch 10 / step 92,449, alpha `0.5007662177`, SHA-256 `aadc03a020c1aa67eb42e691c315ec4c0a95f8639ca1a36dd2f6bfdae459dfa0`.
+- Restore scripts xác nhận Drive mới hơn Release GitHub cũ và giữ nguyên Drive. Đã chạy `bash scripts/resume_all.sh --execution parallel`; PID Baseline `18825`, PID LDF `18858`.
+- Sau khởi chạy, hai tiến trình Python vẫn hoạt động với loss hữu hạn; GPU utilization `96%`, memory `8,543 / 40,960 MiB`. Log ở `/content/.longhorn-runtime/logs/baseline.log` và `/content/.longhorn-runtime/logs/ldf.log`.
+- Backup Release đầu tiên sau resume đã tải về và xác minh CRC/SHA-256 cho đủ artifact: Baseline `baseline-a100-fp32-seed1306-v1-b92c12811b9b7ea5b140` lưu step 98,209; LDF `ldf-a100-fp32-seed1306-v1-fc43a6e6278b0bfbf22a` lưu step 91,438 và alpha `0.50092214`. Drive có checkpoint mới hơn, chờ chu kỳ backup kế tiếp.
+- GitHub Actions runs [47971669636](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971669636) và [47971723213](https://github.com/VietHann/longhorn-tasnet-lrs2-model/actions/runs/47971723213) thành công; dashboard hiển thị cả hai run đang chạy.
 - Benchmark mới: 46.79 phút/cặp epoch song song so với 58.16 phút tuần tự; peak GPU memory 7,235 MiB. Xem [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) và `benchmarks/current-a100/`.
