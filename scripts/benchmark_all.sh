@@ -38,14 +38,12 @@ echo "=== [2/3] LDF solo FP32 A100 (same real 2s LRS2; synthetic 6s repeated-sam
   --json-out "$OUT_DIR/ldf_solo_6s.json"
 
 echo "=== [3/3] Parallel Baseline + LDF on same A100 ==="
-"$PYTHON" "$BASELINE_DIR/scripts/benchmark_colab_training.py" \
-  --data-root "$DATA_ROOT" --steps 40 --warmup 6 --workers 2 --precision fp32 \
-  --json-out "$OUT_DIR/parallel_baseline.json" &
-PID_B=$!
-"$PYTHON" "$LDF_DIR/scripts/benchmark_colab_training.py" \
-  --data-root "$DATA_ROOT" --steps 40 --warmup 6 --workers 2 --precision fp32 \
-  --json-out "$OUT_DIR/parallel_ldf.json" &
-PID_L=$!
-wait "$PID_B" "$PID_L"
+"$PYTHON" "$SCRIPT_DIR/benchmark_parallel.py" \
+  --python "$PYTHON" \
+  --baseline-dir "$BASELINE_DIR" \
+  --ldf-dir "$LDF_DIR" \
+  --data-root "$DATA_ROOT" \
+  --out-dir "$OUT_DIR" \
+  --steps 40 --warmup 6
 
 echo "Benchmarks saved under $OUT_DIR"
