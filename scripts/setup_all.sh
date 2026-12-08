@@ -48,7 +48,7 @@ for repo in "$BASELINE_DIR" "$LDF_DIR"; do
   (
     cd "$repo"
     PATH="$CUDA_HOME/bin:$PATH" LONGHORN_SCAN_BACKEND=cuda \
-      "$VENV_DIR/bin/python" -c "import online_selective_scan_cuda; print('$repo:', online_selective_scan_cuda.__file__)"
+      "$VENV_DIR/bin/python" -c "import torch; import online_selective_scan_cuda; print('$repo:', online_selective_scan_cuda.__file__)"
     PATH="$CUDA_HOME/bin:$PATH" LONGHORN_SCAN_BACKEND=cuda \
       "$VENV_DIR/bin/python" -m scripts.verify_cuda_scan
   )
