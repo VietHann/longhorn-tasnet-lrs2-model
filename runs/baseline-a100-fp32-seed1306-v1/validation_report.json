@@ -1,6 +1,6 @@
 {
   "valid": true,
-  "checked_tag": "baseline-a100-fp32-seed1306-v1-3b32a78e3654e5865a97",
+  "checked_tag": "baseline-a100-fp32-seed1306-v1-ab1fd2a3b6e1ee20e0b0",
   "has_latest_checkpoint": true,
   "has_best_model": true,
   "has_final_model": false,
