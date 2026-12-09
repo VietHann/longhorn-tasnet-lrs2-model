@@ -1,9 +1,9 @@
 {
-  "latest_checkpoint.pt": "253d85577a81878bdb1ed034947338f606baed015b8cc08530484428ebbd18ae",
+  "latest_checkpoint.pt": "7896ddf239c99f0aad03caf0e534f88ca9f47d72909a011f6ed08062c8cefbf4",
   "best_checkpoint.pt": "253d85577a81878bdb1ed034947338f606baed015b8cc08530484428ebbd18ae",
   "best_model.pt": "7c3fc120e7f102c90a15633a467e1f29c1d77c03828b4e35ea8ef8fbe9dc3d6c",
   "best_metric.json": "b2b335aa5ab3f43ea24aee65ca02b088b6a0a5ad109d3a00fd5c670d3db1fe8f",
-  "run_manifest.json": "1a056c53f703e071898446e28cbc5eeffc21fe94f67678e917881c4e69c45af1",
+  "run_manifest.json": "e85b8dc133b54fc79c4870bf3ee58ac8ea999dd00e5150faaae617293b9d1ae1",
   "metrics.csv": "9f0ed0d65c4daf70a85844255c0349b1cf0e3edfd36f6d833ef54d0dff097599",
   "environment.json": "06266c46595589960b8cf74ffb53c7ace6ae261db03c1dd8a2b5fe92ede9c972",
   "training_config.yaml": "eafedd515761180da121eb2f9dcb400a2b4e39ec49b0c4b4705d8457b26f7d5d",
