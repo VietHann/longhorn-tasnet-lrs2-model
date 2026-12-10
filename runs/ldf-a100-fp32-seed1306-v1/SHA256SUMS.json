@@ -1,16 +1,16 @@
 {
-  "latest_checkpoint.pt": "ffff7be758fe2179d1d0ab01ba2d3880fdf9c403f871703f22fcea6d94cb64da",
+  "latest_checkpoint.pt": "79ba52a9204b6968503cd7eb16edd6056fc3be3855bba20c832f019ead776131",
   "best_checkpoint.pt": "416014ff9ec88d7a5973b68b059294ba5d0a67042fa7cf7eeb0a6e99c5461a35",
   "best_model.pt": "25d0e7b9c4f60bddd53d37e3aca099b9c534e95f6b303c8bf8b6ca9819526eaf",
   "best_metric.json": "78adb411c13284528d5b95bda52ba6defeb6514dd27ac7611b88dd8acf0949aa",
-  "run_manifest.json": "d6432f5ba2c06edfa369762b23104290333cabf4930d74cfbc137f3da5a8b853",
+  "run_manifest.json": "8b6e35f2adb7ed2589123c02d20f5d7d0cf26e1e538d9b7ada59311e722005a0",
   "metrics.csv": "d9653fea95e2b959849e497c66801dd16c4961a799ddd92b1d7c9de0473b7c9b",
   "environment.json": "d46423b669f13955281181b787e55be8f76d1bf57b21e41be92191cfb0335c62",
   "training_config.yaml": "8438750cec80814245950ff62fa8c44353ab3b7b3501491fcb550c9152c66a40",
   "train_log.txt": "550990d71c3e66d2e1dad609aba5dc223127ba0f2f6f1028fb148f2edbeea056",
   "alpha_history.txt": "17ed256350e01d9967ea18c09fd350e0317a4409545a397c2b951ee836309041",
   "alpha_history.csv": "6db9f5b1c3b99f88ba271100049e98a331d36bef82927245ae73b837999344f5",
-  "alpha_checkpoints.csv": "f725a62eae4e8437cb4b4e113b8dc083c8cc89e6f9b1b998c04c3d5f46c0c199",
-  "alpha_history.png": "da011da1d2ce7bea031e606118291b4a4c5f6a38005e2089dab307eeefe15c1b",
+  "alpha_checkpoints.csv": "d9c51f9f9cdf96385e6d4d7836c379e4aa05fb7090dd6cd5c8f6f55bb7ddb6da",
+  "alpha_history.png": "53091ada24f4f7fe6a60a93fc7044103095eae388679ea2ee427d866fa641b77",
   "lrs2-S-a100-ldf.yaml": "8438750cec80814245950ff62fa8c44353ab3b7b3501491fcb550c9152c66a40"
 }
