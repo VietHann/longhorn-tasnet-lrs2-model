@@ -12,12 +12,20 @@
   "peak_vram_gib": 2.882,
   "current_epoch": 27,
   "total_epochs": 200,
-  "global_step": 309150,
-  "best_epoch": 26,
-  "best_valid_si_snr": 12.701026,
+  "global_step": 309556,
+  "best_epoch": 27,
+  "best_valid_si_snr": 12.779473,
   "alpha": null,
   "status": "running",
-  "heartbeat_at": "2026-12-10T01:49:55Z",
+  "heartbeat_at": "2026-12-10T01:54:00Z",
   "started_at": "2026-12-04T03:37:00Z",
-  "elapsed_s": 78680.81
+  "elapsed_s": 78925.94,
+  "last_epoch_metrics": {
+    "epoch": 27,
+    "lr": 9.468484146778075e-05,
+    "train_loss": -13.457902,
+    "valid_loss": -12.779473,
+    "valid_si_snr": 12.779473,
+    "valid_si_snri": 12.780295
+  }
 }
