@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-09T02:39:36Z",
-  "python": "3.13.16",
+  "captured_at": "2026-12-10T01:19:54Z",
+  "python": "3.13.18",
   "torch": "2.6.0+cu124",
   "torchaudio": "2.6.0+cu124",
   "speechbrain": "1.0.0",
