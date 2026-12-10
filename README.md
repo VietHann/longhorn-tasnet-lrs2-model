@@ -23,17 +23,17 @@
 | Run ID | `baseline-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri](https://github.com/VietHann/longhorn-tasnet-libri/tree/colab-a100-lrs2-s) (`colab-a100-lrs2-s`) |
 | Epoch hiện tại | 33 / 200 (16.5%) |
-| Global step | 367315 |
+| Global step | 370465 |
 | Learning rate | 9.273342187e-05 |
 | Train loss | -13.72736349125268 |
 | Validation SI-SNR | 12.908858 dB |
 | Best epoch | 32 |
 | Best validation SI-SNR | 12.908858 dB |
 | GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 2.882 GiB |
-| Thời gian training | 26h 49m 49s |
-| Heartbeat gần nhất | 2026-12-10T06:51:15Z |
-| Release mới nhất (latest) | [baseline-a100-fp32-seed1306-v1-6b7a23613a3fbd7070cd](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-6b7a23613a3fbd7070cd) |
-| Release best model | [baseline-a100-fp32-seed1306-v1-6b7a23613a3fbd7070cd](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-6b7a23613a3fbd7070cd) |
+| Thời gian training | 27h 04m 49s |
+| Heartbeat gần nhất | 2026-12-10T07:06:16Z |
+| Release mới nhất (latest) | [baseline-a100-fp32-seed1306-v1-eb4fe2cbee9b65dd78b0](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-eb4fe2cbee9b65dd78b0) |
+| Release best model | [baseline-a100-fp32-seed1306-v1-eb4fe2cbee9b65dd78b0](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/baseline-a100-fp32-seed1306-v1-eb4fe2cbee9b65dd78b0) |
 | Release final model | Chưa có |
 
 ### Longhorn-TasNet S + LDF
