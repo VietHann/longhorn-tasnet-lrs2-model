@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-08T04:57:25Z",
-  "python": "3.13.16",
+  "captured_at": "2026-12-10T01:59:18Z",
+  "python": "3.13.18",
   "torch": "2.6.0+cu124",
   "torchaudio": "2.6.0+cu124",
   "speechbrain": "1.0.0",
@@ -16,6 +16,6 @@
   "tf32_cudnn": false,
   "matmul_precision": "highest",
   "longhorn_cuda_commit": "1be52220873ccc44fe84f052c150db578fcb5c33",
-  "source_commit": "c72e275180bf5103e1ac3107fa6913ba30c5b8cc",
+  "source_commit": "9c9beb656145ccb7461debcf881184b5a22c89ba",
   "source_branch": "colab-a100-lrs2-s-ldf"
 }
