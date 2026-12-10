@@ -10,22 +10,14 @@
   "tf32_disabled": true,
   "gpu_name": "NVIDIA A100-SXM4-40GB",
   "peak_vram_gib": 2.882,
-  "current_epoch": 27,
+  "current_epoch": 28,
   "total_epochs": 200,
-  "global_step": 309556,
+  "global_step": 310396,
   "best_epoch": 27,
   "best_valid_si_snr": 12.779473,
   "alpha": null,
-  "status": "running",
-  "heartbeat_at": "2026-12-10T01:54:00Z",
+  "status": "stopped",
+  "heartbeat_at": "2026-12-10T01:56:35Z",
   "started_at": "2026-12-04T03:37:00Z",
-  "elapsed_s": 78925.94,
-  "last_epoch_metrics": {
-    "epoch": 27,
-    "lr": 9.468484146778075e-05,
-    "train_loss": -13.457902,
-    "valid_loss": -12.779473,
-    "valid_si_snr": 12.779473,
-    "valid_si_snri": 12.780295
-  }
+  "elapsed_s": 79080.96
 }
