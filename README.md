@@ -43,20 +43,20 @@
 | Trạng thái | Đang chạy (heartbeat còn mới) |
 | Run ID | `ldf-a100-fp32-seed1306-v1` |
 | Source Repo / Branch | [VietHann/longhorn-tasnet-libri2](https://github.com/VietHann/longhorn-tasnet-libri2/tree/colab-a100-lrs2-s-ldf) (`colab-a100-lrs2-s-ldf`) |
-| Epoch hiện tại | 18 / 200 (9.0%) |
-| Global step | 180426 |
-| Learning rate | 9.847044576e-05 |
-| Train loss | -12.177884898285537 |
-| Validation SI-SNR | 11.829129 dB |
+| Epoch hiện tại | 19 / 200 (9.5%) |
+| Global step | 183450 |
+| Learning rate | 9.827131472e-05 |
+| Train loss | -12.304533618723687 |
+| Validation SI-SNR | 11.819897 dB |
 | Best epoch | 17 |
 | Best validation SI-SNR | 11.829129 dB |
 | GPU / Peak VRAM | NVIDIA A100-SXM4-40GB / 3.139 GiB |
-| Thời gian training | 16h 18m 53s |
-| Heartbeat gần nhất | 2026-12-10T04:30:27Z |
-| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-9b7582d1e63c26664189](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-9b7582d1e63c26664189) |
-| Release best model | [ldf-a100-fp32-seed1306-v1-9b7582d1e63c26664189](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-9b7582d1e63c26664189) |
+| Thời gian training | 16h 38m 07s |
+| Heartbeat gần nhất | 2026-12-10T04:49:41Z |
+| Release mới nhất (latest) | [ldf-a100-fp32-seed1306-v1-ff619a1b4b6ec6fa3b37](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-ff619a1b4b6ec6fa3b37) |
+| Release best model | [ldf-a100-fp32-seed1306-v1-ff619a1b4b6ec6fa3b37](https://github.com/VietHann/longhorn-tasnet-lrs2-model/releases/tag/ldf-a100-fp32-seed1306-v1-ff619a1b4b6ec6fa3b37) |
 | Release final model | Chưa có |
-| Alpha hiện tại (forward) | 0.49803814 |
+| Alpha hiện tại (forward) | 0.49792624 |
 | Best alpha | 0.49799651 |
 
 ---
